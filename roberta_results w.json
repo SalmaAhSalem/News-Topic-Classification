@@ -1,0 +1,67 @@
+{
+  "model": "RoBERTa-base",
+  "hf_checkpoint": "roberta-base",
+  "config": {
+    "seed": 42,
+    "max_length": 128,
+    "batch_size": 32,
+    "epochs": 3,
+    "best_learning_rate": 3e-05,
+    "lr_grid": [
+      1e-05,
+      2e-05,
+      3e-05
+    ],
+    "tuning_epochs": 1,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "fp16_mixed_precision": true
+  },
+  "test_metrics": {
+    "accuracy": 0.9357,
+    "precision_macro": 0.936,
+    "recall_macro": 0.9357,
+    "f1_macro": 0.9355
+  },
+  "per_class_f1": {
+    "World": 0.9455,
+    "Sports": 0.9837,
+    "Business": 0.9024,
+    "Sci/Tech": 0.9105
+  },
+  "confusion_matrix": [
+    [
+      1804,
+      16,
+      40,
+      40
+    ],
+    [
+      15,
+      1872,
+      6,
+      7
+    ],
+    [
+      57,
+      8,
+      1669,
+      166
+    ],
+    [
+      40,
+      10,
+      84,
+      1766
+    ]
+  ],
+  "num_errors": 489,
+  "parameters": 124648708,
+  "model_size_mb": 498.6,
+  "training_time_s": 329.6,
+  "inference_ms_batch1_mean": 9.92,
+  "inference_ms_batch1_p95": 11.57,
+  "throughput_samples_per_s_batch32": 191.3,
+  "device": "Tesla T4"
+}
